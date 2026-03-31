@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #064E3B;
+  --color-electric: #22C55E;
+  --color-electric-bright: #4ADE80;
+  --color-electric-dark: #16A34A;
+  --color-sky: #0EA5E9;
+  --color-sky-bright: #38BDF8;
+  --color-navy: #0F172A;
+  --color-mint: #F0FDF4;
+  
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-serif: "Playfair Display", serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #ffffff;
+  color: var(--color-navy);
+}
+
+.editorial-card {
+  border-radius: 24px;
+  background-color: white;
+  border: 2px solid var(--color-navy);
+  box-shadow: 6px 6px 0px 0px var(--color-electric-dark);
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-card:hover {
+  box-shadow: 8px 8px 0px 0px var(--color-electric-bright);
+  transform: translate(-2px, -2px);
+}
+
+.editorial-card.active {
+  box-shadow: 6px 6px 0px 0px var(--color-electric-bright);
+  border: 2px solid var(--color-navy);
+}
+
+.editorial-card-dark {
+  border-radius: 24px;
+  background-color: var(--color-navy);
+  border: 2px solid var(--color-navy);
+  box-shadow: 6px 6px 0px 0px var(--color-electric-dark);
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-card-dark:hover {
+  box-shadow: 8px 8px 0px 0px var(--color-electric-bright);
+  transform: translate(-2px, -2px);
+}
+
+.editorial-button {
+  border-radius: 100px;
+  transition: all 0.2s ease-out;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-navy);
+  box-shadow: 4px 4px 0px 0px var(--color-navy);
+}
+
+.editorial-button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px var(--color-navy);
+}
+
+.editorial-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px 0px var(--color-navy);
+}
+
+.editorial-button.btn-electric {
+  background-color: var(--color-electric);
+  color: var(--color-navy);
+  box-shadow: 4px 4px 0px 0px var(--color-electric-dark);
+}
+.editorial-button.btn-electric:hover {
+  box-shadow: 6px 6px 0px 0px var(--color-electric-bright);
+}
+.editorial-button.btn-electric:active {
+  box-shadow: 0px 0px 0px 0px var(--color-electric-bright);
+}
+
+.editorial-button.btn-white {
+  background-color: white;
+  color: var(--color-navy);
+  box-shadow: 4px 4px 0px 0px var(--color-electric-dark);
+}
+.editorial-button.btn-white:hover {
+  box-shadow: 6px 6px 0px 0px var(--color-electric-bright);
+}
+.editorial-button.btn-white:active {
+  box-shadow: 0px 0px 0px 0px var(--color-electric-bright);
+}
+
+/* Scanning Line Effect */
+.scan-line {
+  box-shadow: 0 0 15px 2px var(--color-electric);
+}
