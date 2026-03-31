@@ -128,6 +128,7 @@ const Pricing = () => {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: i * 0.1 }}
             className={`editorial-card p-10 flex flex-col relative ${plan.popular ? 'active z-10 md:-translate-y-4' : ''}`}
+            style={{ backgroundColor: plan.popular ? 'rgba(14, 165, 233, 0.15)' : 'white' }}
           >
             {plan.popular && (
               <div className="absolute top-6 right-6 bg-mint text-electric font-sans text-xs font-bold px-4 py-1.5 rounded-full tracking-wider uppercase">
@@ -141,20 +142,37 @@ const Pricing = () => {
               <span className="text-3xl mt-2 text-gray-400 mr-1">$</span>{plan.price}
             </div>
             
-            <ul className="mb-10 space-y-5 text-base font-medium text-gray-600">
-              <li className="flex items-start">
-                <CheckCircle2 className="w-6 h-6 mr-4 text-electric shrink-0" strokeWidth={2} /> 
-                <span>High-pressure thermal wash</span>
-              </li>
-              <li className="flex items-start">
-                <CheckCircle2 className="w-6 h-6 mr-4 text-electric shrink-0" strokeWidth={2} /> 
-                <span>Eco-friendly sanitization</span>
-              </li>
-              <li className="flex items-start">
-                <CheckCircle2 className="w-6 h-6 mr-4 text-electric shrink-0" strokeWidth={2} /> 
-                <span>Signature odor neutralizer</span>
-              </li>
-            </ul>
+            {plan.bins === 2 ? (
+              <ul className="mb-10 space-y-3 text-base font-medium text-gray-600">
+                <li className="flex items-start">
+                  <CheckCircle2 className="w-6 h-6 mr-4 text-electric shrink-0" strokeWidth={2} /> 
+                  <span>High-pressure thermal wash</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle2 className="w-6 h-6 mr-4 text-electric shrink-0" strokeWidth={2} /> 
+                  <span>Eco-friendly sanitization</span>
+                </li>
+                <li className="flex items-start">
+                  <CheckCircle2 className="w-6 h-6 mr-4 text-electric shrink-0" strokeWidth={2} /> 
+                  <span>Signature odor neutralizer</span>
+                </li>
+              </ul>
+            ) : (
+              <div className="mb-10 flex-1 flex items-center justify-center gap-2">
+                {Array.from({ length: plan.bins }).map((_, idx) => (
+                  <div key={idx} className="w-16 h-16 text-electric">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M3 6h18" />
+                      <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
+                      <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
+                      <line x1="10" x2="10" y1="11" y2="17" />
+                      <line x1="14" x2="14" y1="11" y2="17" />
+                    </svg>
+                  </div>
+                ))}
+              </div>
+            )}
+
             <button className={`mt-auto w-full py-4 text-sm editorial-button ${plan.popular ? 'btn-electric' : 'btn-white'}`}>
               Select Plan
             </button>
@@ -298,9 +316,9 @@ const SanitizedIcon = () => {
 
 const HowItWorks = () => {
   const steps = [
-    { num: 1, title: "Position", desc: "Leave your bins curbside following your standard collection schedule.", Icon: TrashBinIcon },
-    { num: 2, title: "Purify", desc: "Our concierge team arrives to perform a deep thermal sanitization.", Icon: PressureWandIcon },
-    { num: 3, title: "Pristine", desc: "Return home to bins that look, feel, and smell impeccably clean.", Icon: SanitizedIcon },
+    { num: 1, title: "Leave Bins Out", desc: "Leave your bins curbside following your standard collection schedule.", Icon: TrashBinIcon },
+    { num: 2, title: "We Clean & Sanitize", desc: "Our concierge team arrives to perform a deep thermal sanitization.", Icon: PressureWandIcon },
+    { num: 3, title: "Enjoy the Freshness", desc: "Return home to bins that look, feel, and smell impeccably clean.", Icon: SanitizedIcon },
   ];
 
   return (
@@ -321,17 +339,22 @@ const HowItWorks = () => {
               initial: { opacity: 0, y: 30 },
               animate: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: i * 0.1 } }
             }}
-            className="editorial-card p-10 relative group cursor-pointer"
+            className="editorial-card p-10 relative group cursor-pointer overflow-hidden"
           >
+            {/* Oversized transparent number */}
+            <div className="absolute -top-6 -right-4 text-[180px] font-extrabold text-gray-100 opacity-40 pointer-events-none leading-none font-display z-0 select-none">
+              {step.num}
+            </div>
+
             <motion.div 
-              className="w-32 h-32 mx-auto bg-transparent flex items-center justify-center mb-8 text-electric"
+              className="w-32 h-32 mx-auto bg-transparent flex items-center justify-center mb-8 text-electric relative z-10"
             >
               <div className="w-32 h-32">
                 <step.Icon />
               </div>
             </motion.div>
-            <h3 className="text-2xl font-extrabold text-navy mb-4 font-display tracking-[-0.03em] text-center">{step.title}</h3>
-            <p className="text-gray-600 text-base leading-relaxed text-center">{step.desc}</p>
+            <h3 className="text-2xl font-extrabold text-navy mb-4 font-display tracking-[-0.03em] text-center relative z-10">{step.title}</h3>
+            <p className="text-gray-600 text-base leading-relaxed text-center relative z-10">{step.desc}</p>
           </motion.div>
         ))}
       </div>
@@ -541,24 +564,63 @@ const TrainingIcon = () => {
 
 const Recruitment = () => {
   return (
-    <section className="py-16 md:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10 relative bg-gray-50 rounded-[32px] my-12 border border-gray-100 shadow-sm">
-      <div className="text-center max-w-4xl mx-auto mb-16 md:mb-24">
+    <section className="py-12 md:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto z-10 relative bg-gray-50 rounded-[32px] my-8 md:my-12 border border-gray-100 shadow-sm">
+      <div className="text-center max-w-4xl mx-auto mb-12 md:mb-20">
         <h2 className="text-4xl md:text-6xl font-extrabold mb-6 text-navy font-display tracking-[-0.03em]">
           Run Your Own Business <br/>This Summer
         </h2>
-        <div className="flex items-center justify-center gap-4 mb-8">
+        <div className="flex items-center justify-center gap-4 mb-4 md:mb-8">
           <p className="text-lg md:text-xl text-navy font-sans font-medium uppercase tracking-widest">
-            — Limited Territories Available —
+            Limited Territories Available
           </p>
         </div>
-        <p className="text-xl md:text-2xl mb-10 text-gray-600 leading-relaxed font-serif italic">
+        <p className="text-base md:text-2xl mb-6 md:mb-10 text-gray-600 leading-relaxed font-serif italic">
           No experience required — full training provided
         </p>
       </div>
 
+      {/* Image and Pay Structure Section */}
+      <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto mb-16 md:mb-24">
+        <div className="relative">
+          <div className="absolute inset-0 bg-electric rounded-[32px] transform translate-x-4 translate-y-4"></div>
+          <img 
+            src="https://github.com/briannafare/bin-bathers-site/blob/main/public/images/College%20Students.jpg?raw=true" 
+            alt="Bin Bathers Operators" 
+            className="relative z-10 rounded-[32px] w-full h-[400px] md:h-[500px] object-cover border-4 border-white shadow-xl"
+            referrerPolicy="no-referrer"
+          />
+        </div>
+        <div className="text-center md:text-left">
+          <h3 className="text-3xl md:text-4xl font-extrabold text-navy mb-6 font-display">Be Your Own Boss</h3>
+          <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+            Join our network of independent operators and build a highly profitable summer business. We provide everything you need to succeed, from equipment to marketing.
+          </p>
+          
+          <div className="bg-white p-6 md:p-8 rounded-3xl border-2 border-navy shadow-[4px_4px_0px_0px_rgba(15,23,42,1)] mb-8">
+            <div className="grid grid-cols-3 divide-x divide-gray-200 border-b border-gray-200 pb-4 mb-4">
+              <div className="text-center px-2">
+                <div className="text-sm md:text-base font-bold text-navy mb-1">10 Homes</div>
+                <div className="text-2xl md:text-3xl font-extrabold text-forest">$420</div>
+              </div>
+              <div className="text-center px-2">
+                <div className="text-sm md:text-base font-bold text-navy mb-1">15 Homes</div>
+                <div className="text-2xl md:text-3xl font-extrabold text-forest">$630</div>
+              </div>
+              <div className="text-center px-2">
+                <div className="text-sm md:text-base font-bold text-navy mb-1">20 Homes</div>
+                <div className="text-2xl md:text-3xl font-extrabold text-forest">$840</div>
+              </div>
+            </div>
+            <div className="text-center text-gray-700 font-medium">
+              Top performers earn <span className="font-bold text-navy">$25K–50K+</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* What You Get Section */}
       <div className="max-w-5xl mx-auto">
-        <h3 className="text-2xl md:text-3xl font-bold text-navy text-center mb-12 font-display">What You Get</h3>
+        <h2 className="text-4xl md:text-6xl font-extrabold text-center text-navy mb-12 md:mb-16 font-display tracking-[-0.03em]">What You Get</h2>
         <div className="flex flex-col md:flex-row items-center justify-center gap-12 md:gap-8">
           {/* Step 1 */}
           <div className="flex flex-col items-center text-center flex-1">
@@ -595,6 +657,11 @@ const Recruitment = () => {
             </div>
             <p className="text-lg md:text-xl font-bold text-navy"><span className="text-electric mr-2">3.</span>Training & scripts</p>
           </div>
+        </div>
+        <div className="mt-12 md:mt-16 flex justify-center">
+          <button className="editorial-button btn-electric px-8 py-4 text-lg w-full md:w-auto">
+            Apply Now
+          </button>
         </div>
       </div>
     </section>
